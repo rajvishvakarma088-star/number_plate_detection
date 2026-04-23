@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusANPR | Premium Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Nexus<span class="highlight">ANPR</span></h1>
+            <p>Advanced Deep Learning Vehicle & License Plate Recognition</p>
+        </header>
+
+        <main>
+            <!-- Upload State -->
+            <div id="upload-card" class="upload-card">
+                <form id="upload-form">
+                    <div class="drop-zone" id="drop-zone">
+                        <div class="icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h2>Drop your traffic video here</h2>
+                        <p>or click to browse from your computer</p>
+                        <input type="file" id="video-input" name="video" accept="video/mp4,video/x-m4v,video/*">
+                    </div>
+                    <button type="submit" id="submit-btn" class="primary-btn" disabled>Analyze Video Pipeline</button>
+                </form>
+            </div>
+
+            <!-- Loading & Streaming State -->
+            <div id="loading-state" class="loading-state hidden">
+                <div class="spinner"></div>
+                <h2>Running Pipeline</h2>
+                
+                <div class="terminal-wrapper">
+                    <div class="terminal-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="title">server_logs ~ bash</span>
+                    </div>
+                    <div id="terminal-output" class="terminal-body">
+                        <!-- Logs stream here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result State -->
+            <div id="result-state" class="result-state hidden">
+                <h2>Analysis Complete</h2>
+                <div class="video-wrapper">
+                    <video id="output-video" controls>
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                
+                <div class="data-table-wrapper">
+                    <h3>Detected License Plates</h3>
+                    <table class="glass-table">
+                        <thead>
+                            <tr>
+                                <th>Car ID</th>
+                                <th>License Plate</th>
+                                <th>Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button id="reset-btn" class="secondary-btn">Analyze Another Video</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
